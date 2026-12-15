@@ -4,6 +4,9 @@ backend:
   name: github
   repo: anasnjm/filbrode
   branch: main
+  # Connexion par identifiant + mot de passe (Sveltia CMS Additions sur Cloudflare)
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.anas-njm-95a.workers.dev
   commit_messages:
     create: "Ajout : {{slug}} (admin)"
     update: "Modification : {{slug}} (admin)"
