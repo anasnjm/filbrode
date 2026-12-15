@@ -1,0 +1,14 @@
+{
+  "nom": "Coussin cœur prénom",
+  "visible": true,
+  "categorie": "chambre",
+  "univers": "rose",
+  "ordre": 170,
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": true,
+  "photos": [
+    "/img/coussin-coeur-mila.jpg"
+  ]
+}

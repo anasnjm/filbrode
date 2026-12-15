@@ -1,0 +1,14 @@
+{
+  "nom": "Doudou hibou · taupe & fleuri",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "rose",
+  "ordre": 120,
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/doudou-taupe-liberty.jpg"
+  ]
+}

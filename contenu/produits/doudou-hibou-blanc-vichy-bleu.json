@@ -1,0 +1,15 @@
+{
+  "nom": "Doudou hibou · blanc & vichy bleu",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "bleu",
+  "ordre": 110,
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/doudous-blanc-vichy.jpg",
+    "/img/doudou-blanc.jpg"
+  ]
+}

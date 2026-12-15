@@ -1,0 +1,17 @@
+{
+  "nom": "Ensemble naissance 3 pièces · chaton",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "rose",
+  "ordre": 20,
+  "detail": "Protège-carnet, trousse de toilette et doudou assortis en toile de Jouy rose",
+  "prix": 55,
+  "avant": 60,
+  "des": false,
+  "perso": true,
+  "top": true,
+  "photos": [
+    "/img/ensemble-rose-doudou.jpg",
+    "/img/rose-carnet-trousse-2.jpg"
+  ]
+}

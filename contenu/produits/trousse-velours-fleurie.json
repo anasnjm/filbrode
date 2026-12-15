@@ -1,0 +1,14 @@
+{
+  "nom": "Trousse velours fleurie",
+  "visible": true,
+  "categorie": "trousses",
+  "ordre": 230,
+  "prix": 45,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/trousses-velours-seules.jpg",
+    "/img/trousses-velours.jpg"
+  ]
+}

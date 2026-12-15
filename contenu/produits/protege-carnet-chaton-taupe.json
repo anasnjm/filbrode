@@ -1,0 +1,16 @@
+{
+  "nom": "Protège-carnet · chaton taupe",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "rose",
+  "ordre": 80,
+  "detail": "Taupe & tissu fleuri",
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/carnet-chaton-taupe.jpg",
+    "/img/carnet-chaton-taupe-ouvert.jpg"
+  ]
+}

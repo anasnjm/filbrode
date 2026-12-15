@@ -1,0 +1,16 @@
+{
+  "nom": "Bavoir bandana brodé",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "bleu",
+  "ordre": 150,
+  "detail": "Doux et absorbant · montgolfière, cœur…",
+  "prix": 13,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/bavoirs-bandana.jpg",
+    "/img/bavoirs-liberty.jpg"
+  ]
+}

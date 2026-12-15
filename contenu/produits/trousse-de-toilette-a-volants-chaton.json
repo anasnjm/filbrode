@@ -1,0 +1,16 @@
+{
+  "nom": "Trousse de toilette à volants · chaton",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "rose",
+  "ordre": 60,
+  "detail": "Toile de Jouy rose, volants et chaton brodé",
+  "prix": 25,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/rose-trousse-chat.jpg",
+    "/img/rose-carnet-trousse-2.jpg"
+  ]
+}

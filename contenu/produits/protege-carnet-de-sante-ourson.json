@@ -1,0 +1,16 @@
+{
+  "nom": "Protège-carnet de santé · ourson",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "bleu",
+  "ordre": 30,
+  "detail": "Toile de Jouy bleue, ourson brodé en relief",
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": true,
+  "photos": [
+    "/img/bleu-carnet-trousse.jpg",
+    "/img/bleu-ensemble-pochettes.jpg"
+  ]
+}

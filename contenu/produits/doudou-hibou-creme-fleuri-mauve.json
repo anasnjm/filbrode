@@ -1,0 +1,14 @@
+{
+  "nom": "Doudou hibou · crème & fleuri mauve",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "rose",
+  "ordre": 130,
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/doudou-creme.jpg"
+  ]
+}

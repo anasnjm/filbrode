@@ -1,0 +1,17 @@
+{
+  "nom": "Doudou hibou « Un câlin pour toi »",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "rose",
+  "ordre": 100,
+  "detail": "Tête de hibou et petits nœuds à attraper · message remplaçable par un prénom",
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": true,
+  "photos": [
+    "/img/doudou-coeur-creme.jpg",
+    "/img/doudous-trio.jpg",
+    "/img/doudous-creme-taupe.jpg"
+  ]
+}

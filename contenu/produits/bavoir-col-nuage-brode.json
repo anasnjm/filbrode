@@ -1,0 +1,14 @@
+{
+  "nom": "Bavoir col nuage brodé",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "rose",
+  "ordre": 160,
+  "prix": 13,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/bavoirs-nuage.jpg"
+  ]
+}

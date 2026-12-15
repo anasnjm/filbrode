@@ -1,0 +1,13 @@
+{
+  "nom": "Protège-livre velours",
+  "visible": true,
+  "categorie": "cadeaux",
+  "ordre": 300,
+  "prix": 25,
+  "des": false,
+  "perso": false,
+  "top": false,
+  "photos": [
+    "/img/protege-livre-velours.jpg"
+  ]
+}

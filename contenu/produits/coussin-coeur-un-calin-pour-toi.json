@@ -1,0 +1,14 @@
+{
+  "nom": "Coussin cœur « Un câlin pour toi »",
+  "visible": true,
+  "categorie": "chambre",
+  "univers": "bleu",
+  "ordre": 190,
+  "prix": 20,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/coussin-coeur-calin.jpg"
+  ]
+}

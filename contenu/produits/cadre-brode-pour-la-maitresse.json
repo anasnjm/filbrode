@@ -1,0 +1,13 @@
+{
+  "nom": "Cadre brodé pour la maîtresse",
+  "visible": true,
+  "categorie": "cadeaux",
+  "ordre": 280,
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/cadre-maitresse.jpg"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "nom": "Trousse toile de Jouy couronne",
+  "visible": true,
+  "categorie": "trousses",
+  "ordre": 270,
+  "prix": 25,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/trousse-jouy-couronne.jpg"
+  ]
+}

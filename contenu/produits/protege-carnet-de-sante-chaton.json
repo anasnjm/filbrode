@@ -1,0 +1,16 @@
+{
+  "nom": "Protège-carnet de santé · chaton",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "rose",
+  "ordre": 50,
+  "detail": "Toile de Jouy rose, chaton brodé",
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/rose-carnet-trousse.jpg",
+    "/img/rose-carnet-trousse-2.jpg"
+  ]
+}

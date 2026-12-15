@@ -1,0 +1,16 @@
+{
+  "nom": "Protège-carnet · chaton crème",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "rose",
+  "ordre": 90,
+  "detail": "Crème & fleuri mauve",
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/carnet-chaton-creme.jpg",
+    "/img/carnet-chaton-creme-ouvert.jpg"
+  ]
+}

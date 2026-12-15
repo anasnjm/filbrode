@@ -1,0 +1,16 @@
+{
+  "nom": "Protège-carnet · montgolfière",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "bleu",
+  "ordre": 70,
+  "detail": "Vichy bleu, montgolfière brodée",
+  "prix": 15,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/carnet-montgolfiere.jpg",
+    "/img/carnet-montgolfiere-ouvert.jpg"
+  ]
+}

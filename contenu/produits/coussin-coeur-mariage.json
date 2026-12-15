@@ -1,0 +1,14 @@
+{
+  "nom": "Coussin cœur mariage",
+  "visible": true,
+  "categorie": "cadeaux",
+  "ordre": 290,
+  "detail": "Initiales et date du mariage",
+  "prix": 20,
+  "des": true,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/coussin-mariage.jpg"
+  ]
+}

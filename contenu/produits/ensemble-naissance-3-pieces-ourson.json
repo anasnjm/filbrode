@@ -1,0 +1,17 @@
+{
+  "nom": "Ensemble naissance 3 pièces · ourson",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "bleu",
+  "ordre": 10,
+  "detail": "Protège-carnet, trousse de toilette et doudou assortis en toile de Jouy bleue",
+  "prix": 55,
+  "avant": 60,
+  "des": false,
+  "perso": true,
+  "top": true,
+  "photos": [
+    "/img/ensemble-bleu-doudou.jpg",
+    "/img/bleu-ensemble-pochettes.jpg"
+  ]
+}

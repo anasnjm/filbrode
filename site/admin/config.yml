@@ -1,0 +1,189 @@
+# Configuration de l'admin Filbrodé (Sveltia CMS) : https://filbrode.eu/admin/
+# Chaque « Enregistrer » crée un commit sur GitHub, puis le site se republie tout seul en 1 à 2 minutes (GitHub Pages).
+backend:
+  name: github
+  repo: anasnjm/filbrode
+  branch: main
+  commit_messages:
+    create: "Ajout : {{slug}} (admin)"
+    update: "Modification : {{slug}} (admin)"
+    delete: "Suppression : {{slug}} (admin)"
+    uploadMedia: "Photo ajoutée : {{path}}"
+    deleteMedia: "Photo supprimée : {{path}}"
+
+site_url: https://filbrode.eu
+display_url: https://filbrode.eu
+logo:
+  src: /img/logo.webp
+
+media_folder: site/img
+public_folder: /img
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- PRODUITS
+  - name: produits
+    label: Produits
+    label_singular: Produit
+    description: "Les créations affichées sur le site. Décochez « Visible » pour cacher un produit sans le supprimer."
+    folder: contenu/produits
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{nom}}"
+    identifier_field: nom
+    summary: "{{nom}} · {{prix}} €"
+    thumbnail: "photos.*"
+    editor: { preview: false }
+    sortable_fields:
+      default:
+        field: ordre
+        direction: ascending
+      fields: [ordre, nom, prix, categorie]
+    view_groups:
+      - { label: Catégorie, field: categorie }
+    view_filters:
+      - { label: Cachés, field: visible, pattern: false }
+      - { label: Incontournables, field: top, pattern: true }
+    fields:
+      - { label: Nom du produit, name: nom, widget: string }
+      - { label: Visible sur le site, name: visible, widget: boolean, default: true }
+      - label: Catégorie
+        name: categorie
+        widget: relation
+        collection: reglages
+        file: categories
+        value_field: "categories.*.id"
+        search_fields: ["categories.*.nom"]
+        display_fields: ["categories.*.nom"]
+      - label: Collection « Pour elle / Pour lui »
+        name: univers
+        widget: select
+        required: false
+        options:
+          - { label: "Pour elle (rose)", value: rose }
+          - { label: "Pour lui (bleu)", value: bleu }
+        hint: "Facultatif : le produit apparaît aussi dans cette collection."
+      - { label: Description courte, name: detail, widget: text, required: false, hint: "Une ligne sous le nom (tissu, motif…)." }
+      - { label: Prix (€), name: prix, widget: number, value_type: float, min: 0 }
+      - { label: Ancien prix barré (€), name: avant, widget: number, value_type: float, min: 0, required: false, hint: "Seulement pour une promo : laisser vide sinon." }
+      - { label: Afficher « dès » devant le prix, name: des, widget: boolean, default: false }
+      - { label: Personnalisable avec un prénom, name: perso, widget: boolean, default: true }
+      - { label: Dans « Les incontournables » (page d'accueil), name: top, widget: boolean, default: false }
+      - label: Photos
+        name: photos
+        widget: list
+        min: 1
+        hint: "La première photo est la photo principale. Glisser pour changer l'ordre."
+        field: { label: Photo, name: photo, widget: image }
+      - { label: Ordre d'affichage, name: ordre, widget: number, value_type: int, default: 500, hint: "Plus le nombre est petit, plus le produit apparaît tôt (10, 20, 30…)." }
+      - { label: "Lien de paiement (Stripe, SumUp…)", name: lien, widget: string, required: false, hint: "Facultatif. Si rempli, le bouton « Commander » devient « Acheter »." }
+
+  # ---------------------------------------------------------------- RÉGLAGES
+  - name: reglages
+    label: Réglages du site
+    editor: { preview: false }
+    files:
+      - name: infos
+        label: Coordonnées et infos
+        file: contenu/reglages/infos.json
+        format: json
+        fields:
+          - { label: Instagram (nom du compte), name: instagram, widget: string }
+          - { label: Lien Instagram, name: instagramUrl, widget: string }
+          - { label: TikTok (nom du compte), name: tiktok, widget: string, required: false }
+          - { label: Téléphone, name: telephone, widget: string }
+          - { label: WhatsApp, name: whatsapp, widget: string, required: false, hint: "Numéro international sans + ni espaces, ex. 33612345678. Vide = WhatsApp masqué." }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Délai de réalisation, name: delai, widget: string }
+          - { label: Prix de la personnalisation, name: prixPrenom, widget: string }
+
+      - name: categories
+        label: Catégories et collections
+        file: contenu/reglages/categories.json
+        format: json
+        fields:
+          - label: Catégories
+            name: categories
+            widget: list
+            summary: "{{fields.nom}}"
+            hint: "Chaque catégorie a sa page et sa place dans le menu. Avant de supprimer une catégorie, déplacer ses produits."
+            fields:
+              - { label: Nom affiché, name: nom, widget: string }
+              - { label: Identifiant, name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Minuscules, chiffres et tirets seulement (ex. bijoux)"], hint: "Mot court sans accent ni espace : donne l'adresse de la page (ex. bijoux → filbrode.eu/bijoux.html). Ne pas modifier pour une catégorie existante." }
+              - { label: Texte de présentation, name: texte, widget: text }
+              - { label: Description pour Google, name: description, widget: text, required: false, hint: "Une ou deux phrases (environ 150 caractères)." }
+              - { label: Photo (rond de la page d'accueil), name: photo, widget: image }
+              - { label: Grande photo en haut de la page, name: banniere, widget: image }
+          - label: Collections « Pour elle / Pour lui »
+            name: univers
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.nom}}"
+            fields:
+              - { label: Identifiant, name: id, widget: hidden }
+              - { label: Page, name: page, widget: hidden }
+              - { label: Nom affiché, name: nom, widget: string }
+              - { label: Texte de présentation, name: texte, widget: text }
+              - { label: Description pour Google, name: description, widget: text, required: false }
+              - { label: Grande photo en haut de la page, name: banniere, widget: image }
+
+      - name: noel
+        label: Sélection de Noël
+        file: contenu/reglages/noel.json
+        format: json
+        fields:
+          - { label: Afficher la bannière et la sélection de Noël, name: actif, widget: boolean }
+          - label: Idées par budget
+            name: budgets
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Photo, name: photo, widget: image }
+              - label: Lignes
+                name: lignes
+                widget: list
+                summary: "{{fields.nom}} · {{fields.prix}} €"
+                fields:
+                  - { label: Article, name: nom, widget: string }
+                  - { label: Prix (€), name: prix, widget: number, value_type: float }
+
+      - name: simulateur
+        label: Simulateur de prénom
+        file: contenu/reglages/simulateur.json
+        format: json
+        fields:
+          - label: Polices proposées
+            name: polices
+            widget: list
+            summary: "{{fields.nom}}"
+            hint: "Ne garder que celles qu'on sait vraiment broder."
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: "Police (code CSS, ne pas modifier sans savoir)", name: css, widget: string }
+              - { label: Tout en majuscules, name: majuscules, widget: boolean, default: false }
+          - label: Couleurs de fil
+            name: fils
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: Couleur, name: couleur, widget: color }

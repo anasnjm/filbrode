@@ -1,0 +1,16 @@
+{
+  "nom": "Duo doudou + bavoir",
+  "visible": true,
+  "categorie": "doudous",
+  "univers": "bleu",
+  "ordre": 140,
+  "prix": 33,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/doudou-bandana-blanc.jpg",
+    "/img/doudou-bavoir-taupe.jpg",
+    "/img/bavoir-taupe-liberty.jpg"
+  ]
+}

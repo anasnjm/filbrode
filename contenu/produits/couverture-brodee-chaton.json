@@ -1,0 +1,14 @@
+{
+  "nom": "Couverture brodée chaton",
+  "visible": true,
+  "categorie": "chambre",
+  "univers": "rose",
+  "ordre": 210,
+  "prix": 35,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/couverture-chat.jpg"
+  ]
+}

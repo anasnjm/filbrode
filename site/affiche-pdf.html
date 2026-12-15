@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Filbrodé · Affiche stand</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+@page{size:1600px 1000px;margin:0}
+:root{--cream:#F8F3EC;--paper:#FFFDF9;--ink:#3D3230;--muted:#8A7B74;--line:#E7DCCF;--rose:#B86F7B;--gold:#C9A13B;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--script:"Great Vibes",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1600px;height:1000px;display:grid;grid-template-columns:560px 1fr;gap:40px;padding:44px}
+.txt{display:flex;flex-direction:column;justify-content:center;gap:30px}
+.logo{width:130px}
+h1{font-family:var(--serif);font-weight:600;font-size:82px;line-height:1}
+h1 .s{display:block;font-family:var(--script);font-weight:400;color:var(--rose);font-size:76px;line-height:1.15;margin-top:10px}
+.lead{font-family:var(--serif);font-size:34px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:19px}
+.cta{display:flex;align-items:center;gap:18px;background:var(--rose);color:#fff;border-radius:20px;padding:24px 28px;font-size:26px;line-height:1.3}
+.cta b{font-family:var(--serif);font-size:40px;font-weight:600;display:block}
+.cta .ico{font-size:44px}
+.foot{display:flex;gap:28px;font-size:23px;color:var(--muted)}
+.foot b{color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:14px;min-height:0}
+.grid figure{position:relative;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,253,249,.94);border-radius:99px;padding:4px 14px;font-family:var(--serif);font-weight:600;font-size:20px}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="txt">
+    <img class="logo" src="img/logo-hd.png" alt="Filbrodé">
+    <h1>Personnalisation en broderie<span class="s">sur toutes nos créations</span></h1>
+    <p class="lead">Choisissez votre création, donnez-nous le prénom : on le brode pour vous. Un cadeau unique !</p>
+    <div class="cta"><span class="ico">🧵</span><span><b>Demandez-nous votre prénom</b>Commande ici au stand</span></div>
+    <div class="foot"><span>Instagram <b>@filbrode</b></span></div>
+  </section>
+  <section class="grid">
+    <figure><img src="img/trousse-adrian.webp" alt=""><figcaption>Trousse</figcaption></figure>
+    <figure><img src="img/coussin-coeur-mila.webp" alt=""><figcaption>Coussin cœur</figcaption></figure>
+    <figure><img src="img/doudous-trio.webp" alt=""><figcaption>Doudous</figcaption></figure>
+    <figure><img src="img/carnet-chaton-creme.webp" alt=""><figcaption>Carnet</figcaption></figure>
+    <figure><img src="img/bavoirs-liberty.webp" alt=""><figcaption>Bavoirs</figcaption></figure>
+    <figure><img src="img/couverture-chat.webp" alt=""><figcaption>Couverture</figcaption></figure>
+    <figure><img src="img/pochette-velours-filbrode.webp" alt=""><figcaption>Pochette</figcaption></figure>
+    <figure><img src="img/ensemble-rose-doudou.webp" alt=""><figcaption>Ensemble naissance</figcaption></figure>
+    <figure><img src="img/coussin-nuage.webp" alt=""><figcaption>Coussin nuage</figcaption></figure>
+    <figure><img src="img/trousses-velours.webp" alt=""><figcaption>Trousses velours</figcaption></figure>
+    <figure><img src="img/protege-livre-velours.webp" alt=""><figcaption>Protège-livre</figcaption></figure>
+    <figure><img src="img/doudou-coeur-creme.webp" alt=""><figcaption>Doudou</figcaption></figure>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essayez un prénom brodé · Filbrodé</title>
+<meta name="description" content="Tapez le prénom, choisissez l’article, la police et la couleur du fil : voyez l’aperçu de votre broderie personnalisée Filbrodé, puis commandez en un message.">
+<link rel="canonical" href="https://filbrode.eu/personnaliser.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Filbrodé">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://filbrode.eu/personnaliser.html">
+<meta property="og:title" content="Essayez un prénom brodé · Filbrodé">
+<meta property="og:description" content="Tapez le prénom, choisissez la police et la couleur du fil : aperçu immédiat de votre broderie Filbrodé.">
+<meta property="og:image" content="https://filbrode.eu/img/partage.jpg">
+<meta property="og:image:alt" content="Pochette en velours rose brodée Filbrodé">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="perso-fonts.css">
+<link rel="stylesheet" href="site.css?v=12">
+</head>
+<body data-page="personnaliser">
+
+<div id="top"></div>
+
+<section>
+  <div class="wrap">
+    <div class="title"><div class="eyebrow">Simulateur</div><h1 style="font-size:clamp(34px,4.6vw,52px)">Essayez votre prénom brodé</h1><p>Choisissez l’article, tapez le prénom, puis la police et la couleur du fil.</p></div>
+    <div class="sim">
+      <div class="sim-prev">
+        <div class="sim-stage" aria-live="polite"><div id="simOut">Prénom</div></div>
+        <div class="sim-thumb"><img id="simPhoto" src="img/coussin-coeur-mila.webp" alt="" width="64" height="64"><span>Aperçu indicatif : la broderie réelle peut légèrement varier selon l’article et le tissu.</span></div>
+      </div>
+      <form class="sim-form" onsubmit="return false">
+        <label for="simArt">1. L’article</label>
+        <select id="simArt"></select>
+        <label for="simTxt">2. Le prénom (ou les initiales)</label>
+        <input id="simTxt" type="text" maxlength="20" placeholder="Ex. : Léa" autocomplete="off">
+        <div class="lbl">3. La police</div>
+        <div class="pols" id="simPol"></div>
+        <div class="lbl">4. La couleur du fil</div>
+        <div class="fils" id="simFil"></div>
+        <div class="sim-recap" id="simRecap"></div>
+        <div class="sim-btns">
+          <a class="btn wa" id="simWa" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+          <button type="button" class="btn line" id="simOther">Autres moyens de commander</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="bottom"></div>
+
+<script src="data.js?v=12"></script>
+<script src="site.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "nom": "Coussin nuage montgolfière",
+  "visible": true,
+  "categorie": "chambre",
+  "univers": "bleu",
+  "ordre": 200,
+  "prix": 30,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/coussin-nuage.jpg"
+  ]
+}

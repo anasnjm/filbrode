@@ -1,0 +1,68 @@
+{
+  "polices": [
+    {
+      "nom": "Anglaise",
+      "css": "'Great Vibes', cursive",
+      "majuscules": false
+    },
+    {
+      "nom": "Manuscrite",
+      "css": "'Dancing Script', cursive",
+      "majuscules": false
+    },
+    {
+      "nom": "Ronde",
+      "css": "'Pacifico', cursive",
+      "majuscules": false
+    },
+    {
+      "nom": "Fine",
+      "css": "'Parisienne', cursive",
+      "majuscules": false
+    },
+    {
+      "nom": "Classique",
+      "css": "'Cormorant Garamond', serif",
+      "majuscules": true
+    },
+    {
+      "nom": "Enfantine",
+      "css": "'Fredoka', sans-serif",
+      "majuscules": false
+    }
+  ],
+  "fils": [
+    {
+      "nom": "Rose poudré",
+      "couleur": "#D89AA5"
+    },
+    {
+      "nom": "Vieux rose",
+      "couleur": "#B86F7B"
+    },
+    {
+      "nom": "Bleu ciel",
+      "couleur": "#9CB8D9"
+    },
+    {
+      "nom": "Bleu marine",
+      "couleur": "#2C4672"
+    },
+    {
+      "nom": "Vert sauge",
+      "couleur": "#8DA68C"
+    },
+    {
+      "nom": "Taupe",
+      "couleur": "#8B7B6E"
+    },
+    {
+      "nom": "Doré",
+      "couleur": "#C9A13B"
+    },
+    {
+      "nom": "Blanc",
+      "couleur": "#FFFFFF"
+    }
+  ]
+}

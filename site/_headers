@@ -1,0 +1,17 @@
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/stand.html
+  X-Robots-Tag: noindex
+/affiche.html
+  X-Robots-Tag: noindex
+/affiche-pdf.html
+  X-Robots-Tag: noindex
+/Affiche-Filbrode.pdf
+  X-Robots-Tag: noindex
+/Affiche-Filbrode.png
+  X-Robots-Tag: noindex

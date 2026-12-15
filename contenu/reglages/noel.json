@@ -1,0 +1,59 @@
+{
+  "actif": true,
+  "budgets": [
+    {
+      "titre": "Jusqu’à 15 €",
+      "photo": "/img/bavoirs-bandana.jpg",
+      "lignes": [
+        {
+          "nom": "Bavoir brodé",
+          "prix": 13
+        },
+        {
+          "nom": "Protège-carnet de santé",
+          "prix": 15
+        },
+        {
+          "nom": "Cadre brodé maîtresse",
+          "prix": 15
+        }
+      ]
+    },
+    {
+      "titre": "Jusqu’à 25 €",
+      "photo": "/img/doudou-coeur-creme.jpg",
+      "lignes": [
+        {
+          "nom": "Doudou hibou",
+          "prix": 20
+        },
+        {
+          "nom": "Coussin cœur",
+          "prix": 20
+        },
+        {
+          "nom": "Trousse brodée",
+          "prix": 25
+        }
+      ]
+    },
+    {
+      "titre": "Les beaux cadeaux",
+      "photo": "/img/ensemble-rose-doudou.jpg",
+      "lignes": [
+        {
+          "nom": "Couverture brodée",
+          "prix": 35
+        },
+        {
+          "nom": "Trousse velours",
+          "prix": 45
+        },
+        {
+          "nom": "Ensemble naissance",
+          "prix": 55
+        }
+      ]
+    }
+  ]
+}

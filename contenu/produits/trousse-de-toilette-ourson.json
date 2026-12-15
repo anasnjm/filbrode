@@ -1,0 +1,16 @@
+{
+  "nom": "Trousse de toilette · ourson",
+  "visible": true,
+  "categorie": "naissance",
+  "univers": "bleu",
+  "ordre": 40,
+  "detail": "Toile de Jouy bleue, ourson brodé",
+  "prix": 25,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "photos": [
+    "/img/bleu-ensemble-pochettes.jpg",
+    "/img/bleu-carnet-trousse.jpg"
+  ]
+}
