@@ -1,40 +1,40 @@
 {
   "categories": [
     {
-      "id": "naissance",
       "nom": "Naissance",
+      "id": "naissance",
       "texte": "Protège-carnets de santé, trousses de toilette et ensembles assortis en toile de Jouy : de quoi accueillir bébé avec douceur, brodé à son prénom.",
       "description": "Protège-carnets de santé, trousses de toilette et ensembles naissance en toile de Jouy, brodés au prénom. Faits main en France par Filbrodé, réalisés en 48 h.",
       "photo": "/img/bleu-carnet-trousse.jpg",
       "banniere": "/img/ensemble-bleu-doudou.jpg"
     },
     {
-      "id": "doudous",
       "nom": "Doudous & bavoirs",
+      "id": "doudous",
       "texte": "Le doudou hibou « Un câlin pour toi », tout doux avec ses petits nœuds à attraper, et des bavoirs brodés doux et absorbants.",
       "description": "Doudous hibou « Un câlin pour toi » et bavoirs brodés au prénom, doux et absorbants. Faits main en France par Filbrodé, réalisés en 48 h.",
       "photo": "/img/doudou-coeur-creme.jpg",
       "banniere": "/img/doudous-trio.jpg"
     },
     {
-      "id": "chambre",
       "nom": "Chambre de bébé",
+      "id": "chambre",
       "texte": "Coussins cœur, coussin nuage et couverture brodée pour une chambre douce et personnalisée.",
       "description": "Coussins cœur, coussin nuage et couverture brodés au prénom pour la chambre de bébé. Faits main en France par Filbrodé.",
       "photo": "/img/coussin-coeur-chat.jpg",
       "banniere": "/img/coussin-coeur-mila.jpg"
     },
     {
-      "id": "trousses",
       "nom": "Trousses & pochettes",
+      "id": "trousses",
       "texte": "Pochettes en velours, trousses fleuries ou en toile de Jouy, à personnaliser avec un prénom.",
       "description": "Pochettes en velours, trousses fleuries ou en toile de Jouy, personnalisées avec un prénom. Faites main en France par Filbrodé.",
-      "photo": "/img/pochette-velours-portee.jpg",
+      "photo": "/img/309c8461-dcf4-4e29-b2e5-41964d3e1ecc.webp",
       "banniere": "/img/pochette-velours-filbrode.jpg"
     },
     {
-      "id": "cadeaux",
       "nom": "Idées cadeaux",
+      "id": "cadeaux",
       "texte": "Un cadeau brodé pour chaque occasion : naissance, maîtresse, mariage…",
       "description": "Idées cadeaux brodés et personnalisés : cadre pour la maîtresse, coussin de mariage, protège-livre en velours. Faits main en France par Filbrodé.",
       "photo": "/img/cadre-maitresse.jpg",
