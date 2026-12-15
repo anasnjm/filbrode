@@ -3,14 +3,16 @@
   "visible": true,
   "categorie": "naissance",
   "univers": "bleu",
-  "ordre": 70,
   "detail": "Vichy bleu, montgolfière brodée",
   "prix": 15,
+  "avant": null,
   "des": false,
   "perso": true,
   "top": false,
   "photos": [
-    "/img/carnet-montgolfiere.jpg",
-    "/img/carnet-montgolfiere-ouvert.jpg"
-  ]
+    "/img/39360b33-f4d3-45ef-bdf0-5a5650708263.webp",
+    "/img/7bba60ce-f767-4d6f-918a-983237dd5e94.webp"
+  ],
+  "ordre": 70,
+  "lien": ""
 }
