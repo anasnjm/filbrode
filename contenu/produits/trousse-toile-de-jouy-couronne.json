@@ -9,5 +9,11 @@
   "top": false,
   "photos": [
     "/img/trousse-jouy-couronne.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#FBF4F1",
+    "motif": "jouy",
+    "motif_couleur": "#D48896"
+  }
 }

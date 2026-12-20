@@ -13,5 +13,11 @@
   "photos": [
     "/img/ensemble-bleu-doudou.jpg",
     "/img/bleu-ensemble-pochettes.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "carnet",
+    "tissu": "#F3F0E6",
+    "motif": "jouy",
+    "motif_couleur": "#6D86B5"
+  }
 }

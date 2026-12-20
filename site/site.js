@@ -214,43 +214,52 @@ document.addEventListener("keydown", e => { if (!lb.open) return;
   if (e.key === "ArrowRight") lb.querySelector(".next").click();
   if (e.key === "ArrowLeft") lb.querySelector(".prev").click(); });
 
-/* ---------- Simulateur de prénom (personnaliser.html) ---------- */
+/* ---------- Simulateur de prénom (personnaliser.html) : l'article d'abord, puis le prénom dessiné dessus ---------- */
 if (PAGE === "personnaliser") {
   const persos = PRODUITS.map((p, i) => ({ p, i })).filter(x => x.p.perso);
-  const st = { art: 0, txt: "", pol: 0, fil: 3 };
+  const st = { art: -1, txt: "", pol: 0, fil: 3 };
   const want = slug(decodeURIComponent(location.hash.slice(1)));
-  const found = persos.findIndex(x => slug(x.p.nom) === want);
-  if (found >= 0) st.art = found;
-  const sel = $("#simArt"), inp = $("#simTxt");
-  sel.innerHTML = CATEGORIES.map(c => {
-    const opts = persos.map((x, k) => x.p.cat === c.id ? `<option value="${k}">${esc(x.p.nom)} · ${priceTxt(x.p)}</option>` : "").join("");
-    return opts ? `<optgroup label="${esc(c.nom)}">${opts}</optgroup>` : "";
+  st.art = persos.findIndex(x => slug(x.p.nom) === want);
+  const inp = $("#simTxt"), arts = $("#simArts"), choisi = $("#simChoisi"), suite = $("#simSuite");
+  arts.innerHTML = CATEGORIES.map(c => {
+    const cartes = persos.map((x, k) => x.p.cat === c.id ? `<button type="button" class="sim-art" role="listitem" data-k="${k}">
+      <img src="img/${x.p.photos[0]}.webp" alt="" loading="lazy" width="120" height="120"><b>${esc(x.p.nom)}</b><span>${priceTxt(x.p)}</span></button>` : "").join("");
+    return cartes ? `<div class="sim-cat">${esc(c.nom)}</div>${cartes}` : "";
   }).join("");
   $("#simPol").innerHTML = POLICES.map((f, k) => `<button type="button" class="pol" data-k="${k}" style="font-family:${f.css}${f.maj ? ";text-transform:uppercase;letter-spacing:.08em" : ""}" aria-label="Police ${esc(f.nom)}"><span class="pv">Prénom</span><small>${esc(f.nom)}</small></button>`).join("");
   $("#simFil").innerHTML = FILS.map((f, k) => `<button type="button" class="fil" data-k="${k}" style="--c:${f.c}" aria-label="Fil ${esc(f.nom)}" title="${esc(f.nom)}"></button>`).join("");
   const render = () => {
     const x = persos[st.art], f = POLICES[st.pol], fil = FILS[st.fil];
     const name = st.txt.trim() || "Prénom";
-    sel.value = st.art;
-    $("#simPhoto").src = `img/${x.p.photos[0]}.webp`; $("#simPhoto").alt = x.p.nom;
-    const out = $("#simOut");
-    out.textContent = name;
-    out.style.fontFamily = f.css; out.style.color = fil.c;
-    out.style.textTransform = f.maj ? "uppercase" : "none"; out.style.letterSpacing = f.maj ? ".08em" : "normal";
-    out.classList.toggle("light", fil.c.toUpperCase() === "#FFFFFF");
-    out.style.fontSize = `clamp(34px, ${Math.max(5, 14 - name.length * 0.6)}vw, ${Math.max(44, 110 - name.length * 5)}px)`;
+    const ok = !!x;
+    arts.hidden = ok; choisi.hidden = !ok; suite.disabled = !ok;
+    $("#simVide").hidden = ok; $("#simThumb").hidden = !ok;
+    $("#sim").classList.toggle("attente", !ok);
     document.querySelectorAll(".pol").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.k === st.pol); b.querySelector(".pv").textContent = name; });
     document.querySelectorAll(".fil").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === st.fil));
+    if (!ok) { $("#simSvg").innerHTML = ""; return; }
+    choisi.innerHTML = `<img src="img/${x.p.photos[0]}.webp" alt="" width="56" height="56"><div><b>${esc(x.p.nom)}</b><span>${priceTxt(x.p)}</span></div><button type="button" class="btn line" id="simChanger">Changer</button>`;
+    $("#simPhoto").src = `img/${x.p.photos[0]}.webp`; $("#simPhoto").alt = x.p.nom;
+    SIM.dessiner($("#simSvg"), x.p, name, f, fil);
     $("#simRecap").innerHTML = `<b>${esc(x.p.nom)}</b> · ${priceTxt(x.p)} <span>+ broderie du prénom ${esc(INFOS.prixPrenom.replace(/^\+\s*/, ""))}</span><br>
       Police « ${esc(f.nom)} » · fil ${esc(fil.nom.toLowerCase())}`;
     st.msg = `Bonjour, je souhaite commander : ${x.p.nom} (${priceTxt(x.p)}). Prénom à broder : ${st.txt.trim() || "…"}. Police : ${f.nom}. Couleur du fil : ${fil.nom}.`;
     $("#simWa").hidden = !wa;
     if (wa) $("#simWa").href = `${wa}?text=${encodeURIComponent(st.msg)}`;
   };
-  sel.onchange = () => { st.art = +sel.value; history.replaceState(null, "", "#" + slug(persos[st.art].p.nom)); render(); };
+  arts.onclick = e => { const b = e.target.closest(".sim-art"); if (!b) return;
+    st.art = +b.dataset.k; history.replaceState(null, "", "#" + slug(persos[st.art].p.nom)); render();
+    if (innerWidth <= 860) $("#sim").scrollIntoView({ behavior: "smooth" }); else inp.focus(); };
+  choisi.onclick = e => { if (!e.target.closest("#simChanger")) return;
+    arts.hidden = false; choisi.hidden = true; arts.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+  const voirPhotos = e => { e.preventDefault(); const p = persos[st.art].p; G = { nom: p.nom, photos: p.photos }; gi = 0; show(); lb.showModal(); };
+  $("#simPhotoBtn").onclick = voirPhotos; $("#simPhotoLien").onclick = voirPhotos;
   inp.oninput = () => { st.txt = inp.value; render(); };
   $("#simPol").onclick = e => { const b = e.target.closest(".pol"); if (b) { st.pol = +b.dataset.k; render(); } };
   $("#simFil").onclick = e => { const b = e.target.closest(".fil"); if (b) { st.fil = +b.dataset.k; render(); } };
   $("#simOther").onclick = () => { const x = persos[st.art]; openOrder(x.p.nom, priceTxt(x.p), true, st.msg); };
+  addEventListener("hashchange", () => { const k = persos.findIndex(x => slug(x.p.nom) === slug(decodeURIComponent(location.hash.slice(1)))); if (k >= 0) { st.art = k; render(); } });
   render();
+  // la taille du prénom se calcule avec la vraie police : on redessine quand les polices sont chargées
+  if (document.fonts) { POLICES.forEach(f => document.fonts.load(`40px ${f.css}`, "Prénom")); document.fonts.ready.then(render); }
 }

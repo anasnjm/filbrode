@@ -12,5 +12,10 @@
   "photos": [
     "/img/bavoirs-bandana.jpg",
     "/img/bavoirs-liberty.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "bandana",
+    "tissu": "#F7F4EE",
+    "motif": "eponge"
+  }
 }

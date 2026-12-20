@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/coussin-coeur-chat.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "coussin-coeur",
+    "tissu": "#E8B4BD",
+    "motif": "velours"
+  }
 }

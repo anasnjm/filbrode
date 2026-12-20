@@ -15,5 +15,11 @@
     "/img/bavoir-montgolfiere-raye-jaune.jpg",
     "/img/bavoir-montgolfiere-taupe.jpg",
     "/img/bavoir-montgolfiere-raye-beige.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "bandana",
+    "tissu": "#FFFFFF",
+    "motif": "vichy",
+    "motif_couleur": "#9DB5D6"
+  }
 }

@@ -12,5 +12,11 @@
   "photos": [
     "/img/rose-trousse-chat.jpg",
     "/img/rose-carnet-trousse-2.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#FBF4F1",
+    "motif": "jouy",
+    "motif_couleur": "#D48896"
+  }
 }

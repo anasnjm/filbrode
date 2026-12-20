@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Essayez un prénom brodé · Filbrodé</title>
-<meta name="description" content="Tapez le prénom, choisissez l’article, la police et la couleur du fil : voyez l’aperçu de votre broderie personnalisée Filbrodé, puis commandez en un message.">
+<meta name="description" content="Choisissez l’article, tapez le prénom, la police et la couleur du fil : voyez votre broderie Filbrodé directement sur l’article, puis commandez en un message.">
 <link rel="canonical" href="https://filbrode.eu/personnaliser.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Filbrodé">
@@ -28,26 +28,32 @@
 
 <section>
   <div class="wrap">
-    <div class="title"><div class="eyebrow">Simulateur</div><h1 style="font-size:clamp(34px,4.6vw,52px)">Essayez votre prénom brodé</h1><p>Choisissez l’article, tapez le prénom, puis la police et la couleur du fil.</p></div>
-    <div class="sim">
+    <div class="title"><div class="eyebrow">Simulateur</div><h1 style="font-size:clamp(34px,4.6vw,52px)">Essayez votre prénom brodé</h1><p>Choisissez d’abord l’article, puis tapez le prénom, la police et la couleur du fil : vous voyez le résultat sur l’article.</p></div>
+    <div class="sim" id="sim">
       <div class="sim-prev">
-        <div class="sim-stage" aria-live="polite"><div id="simOut">Prénom</div></div>
-        <div class="sim-thumb"><img id="simPhoto" src="img/coussin-coeur-mila.webp" alt="" width="64" height="64"><span>Aperçu indicatif : la broderie réelle peut légèrement varier selon l’article et le tissu.</span></div>
+        <div class="sim-stage" aria-live="polite">
+          <svg id="simSvg" viewBox="0 0 400 300" role="img" aria-label="Aperçu de l’article brodé"></svg>
+          <div class="sim-vide" id="simVide">Choisissez un article pour voir le prénom brodé dessus</div>
+        </div>
+        <div class="sim-thumb" id="simThumb" hidden><button type="button" class="ph-btn" id="simPhotoBtn" aria-label="Voir les photos de l’article"><img id="simPhoto" src="img/coussin-coeur-mila.webp" alt="" width="64" height="64"></button><span>Aperçu dessiné, à titre indicatif : la broderie réelle peut légèrement varier selon l’article et le tissu. <a href="#" id="simPhotoLien">Voir les vraies photos</a></span></div>
       </div>
       <form class="sim-form" onsubmit="return false">
-        <label for="simArt">1. L’article</label>
-        <select id="simArt"></select>
-        <label for="simTxt">2. Le prénom (ou les initiales)</label>
-        <input id="simTxt" type="text" maxlength="20" placeholder="Ex. : Léa" autocomplete="off">
-        <div class="lbl">3. La police</div>
-        <div class="pols" id="simPol"></div>
-        <div class="lbl">4. La couleur du fil</div>
-        <div class="fils" id="simFil"></div>
-        <div class="sim-recap" id="simRecap"></div>
-        <div class="sim-btns">
-          <a class="btn wa" id="simWa" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
-          <button type="button" class="btn line" id="simOther">Autres moyens de commander</button>
-        </div>
+        <div class="lbl" id="simArtLbl">1. Choisissez l’article</div>
+        <div class="sim-choisi" id="simChoisi" hidden></div>
+        <div class="sim-arts" id="simArts" role="list" aria-labelledby="simArtLbl"></div>
+        <fieldset class="sim-suite" id="simSuite" disabled>
+          <label for="simTxt">2. Le prénom (ou les initiales)</label>
+          <input id="simTxt" type="text" maxlength="20" placeholder="Ex. : Léa" autocomplete="off">
+          <div class="lbl">3. La police</div>
+          <div class="pols" id="simPol"></div>
+          <div class="lbl">4. La couleur du fil</div>
+          <div class="fils" id="simFil"></div>
+          <div class="sim-recap" id="simRecap"></div>
+          <div class="sim-btns">
+            <a class="btn wa" id="simWa" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+            <button type="button" class="btn line" id="simOther">Autres moyens de commander</button>
+          </div>
+        </fieldset>
       </form>
     </div>
   </div>
@@ -56,6 +62,7 @@
 <div id="bottom"></div>
 
 <script src="data.js?v=12"></script>
+<script src="simulateur.js?v=12"></script>
 <script src="site.js?v=12"></script>
 </body>
 </html>

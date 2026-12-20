@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/doudou-taupe-liberty.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "doudou",
+    "tissu": "#9B8D81",
+    "motif": "velours"
+  }
 }

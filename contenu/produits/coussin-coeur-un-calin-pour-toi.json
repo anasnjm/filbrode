@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/coussin-coeur-calin.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "coussin-coeur",
+    "tissu": "#F8F6F1",
+    "motif": "cotele"
+  }
 }

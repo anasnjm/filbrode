@@ -11,5 +11,10 @@
   "photos": [
     "/img/doudous-blanc-vichy.jpg",
     "/img/doudou-blanc.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "doudou",
+    "tissu": "#FBFBFA",
+    "motif": "eponge"
+  }
 }

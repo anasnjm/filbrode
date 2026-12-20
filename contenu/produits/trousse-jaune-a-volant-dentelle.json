@@ -10,5 +10,10 @@
   "prix": 25,
   "photos": [
     "/img/trousse-jaune-dentelle.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#E6C424",
+    "motif": "lin"
+  }
 }

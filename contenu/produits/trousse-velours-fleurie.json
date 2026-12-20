@@ -10,5 +10,10 @@
   "photos": [
     "/img/trousses-velours-seules.jpg",
     "/img/trousses-velours.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#1F2F5C",
+    "motif": "velours"
+  }
 }

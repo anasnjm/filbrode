@@ -12,5 +12,11 @@
   "photos": [
     "/img/bleu-ensemble-pochettes.jpg",
     "/img/bleu-carnet-trousse.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#F3F0E6",
+    "motif": "jouy",
+    "motif_couleur": "#6D86B5"
+  }
 }

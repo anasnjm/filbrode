@@ -12,5 +12,10 @@
   "photos": [
     "/img/carnet-chaton-taupe.jpg",
     "/img/carnet-chaton-taupe-ouvert.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "carnet",
+    "tissu": "#9C8F84",
+    "motif": "velours"
+  }
 }

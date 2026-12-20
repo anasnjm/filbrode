@@ -9,5 +9,11 @@
   "top": false,
   "photos": [
     "/img/trousse-fleurie.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#F1E8DA",
+    "motif": "fleuri",
+    "motif_couleur": "#9A6468"
+  }
 }
