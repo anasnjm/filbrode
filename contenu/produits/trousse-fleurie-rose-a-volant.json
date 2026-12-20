@@ -1,0 +1,15 @@
+{
+  "visible": true,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "nom": "Trousse fleurie rose à volant",
+  "categorie": "trousses",
+  "univers": "rose",
+  "ordre": 290,
+  "detail": "Petites fleurs roses, volant",
+  "prix": 25,
+  "photos": [
+    "/img/trousse-fleurs-roses.jpg"
+  ]
+}

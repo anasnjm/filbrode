@@ -1,0 +1,14 @@
+{
+  "visible": true,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "nom": "Trousse jaune à volant dentelle",
+  "categorie": "trousses",
+  "ordre": 280,
+  "detail": "Jaune soleil, volant en dentelle",
+  "prix": 25,
+  "photos": [
+    "/img/trousse-jaune-dentelle.jpg"
+  ]
+}

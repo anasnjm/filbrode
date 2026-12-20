@@ -1,0 +1,19 @@
+{
+  "visible": true,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "nom": "Bavoir bandana montgolfière",
+  "categorie": "doudous",
+  "univers": "bleu",
+  "ordre": 155,
+  "detail": "Montgolfière brodée · 5 coloris",
+  "prix": 13,
+  "photos": [
+    "/img/bavoir-montgolfiere-vichy-bleu.jpg",
+    "/img/bavoir-montgolfiere-jaune.jpg",
+    "/img/bavoir-montgolfiere-raye-jaune.jpg",
+    "/img/bavoir-montgolfiere-taupe.jpg",
+    "/img/bavoir-montgolfiere-raye-beige.jpg"
+  ]
+}
