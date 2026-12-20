@@ -41,8 +41,9 @@ const SIM = (() => {
     },
     "bandana": {
       nom: "Bavoir bandana",
-      corps: "M40 58Q200 150 360 58Q366 74 360 88Q300 180 216 254Q200 266 184 254Q100 180 40 88Q34 74 40 58Z",
-      zone: { x: 200, y: 166, w: 150, h: 64 }
+      // triangle à pointe arrondie, encolure ronde en haut, deux attaches avec pression
+      corps: "M62 54Q56 28 82 24H108Q114 24 116 30A86 80 0 0 0 284 30Q286 24 292 24H318Q344 28 338 54Q322 150 224 258Q200 282 176 258Q78 150 62 54Z",
+      zone: { x: 200, y: 168, w: 150, h: 58 }
     },
     "bavoir-nuage": {
       nom: "Bavoir col",
@@ -142,7 +143,9 @@ const SIM = (() => {
     if (!M.cadre && !M.bande && !M.dessus) s += `<path d="${M.corps}" fill="none" stroke="${trait}" stroke-width="1.2" stroke-dasharray="4 3" transform="translate(200 150) scale(.955) translate(-200 -150)"${fr}/>`;
     if (M.dessus) s += `<path d="M78 98H350" stroke="#8b8b8b" stroke-width="3" stroke-dasharray="2 1.5"/><path d="M332 92l18 6-18 6z" fill="#b9b2a6"/><rect x="316" y="94" width="20" height="9" rx="2" fill="#cfc6b8"/>`;
     if (M.patte) s += `<circle cx="300" cy="148" r="6" fill="#e8e2d8" stroke="#bdb3a4"/>`;
-    if (r.m === "bandana") s += `<circle cx="52" cy="76" r="6" fill="#e8e2d8" stroke="#bdb3a4"/><circle cx="348" cy="76" r="6" fill="#e8e2d8" stroke="#bdb3a4"/>`;
+    if (r.m === "bandana") s += `<path d="${M.corps}" fill="none" stroke="${r.mo === "vichy" || r.mo === "fleuri" ? "#fbf8f3" : r.mc}" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
+      <circle cx="88" cy="40" r="8" fill="#ece6dc" stroke="#b5aa9a" stroke-width="1.5"/><circle cx="88" cy="40" r="3" fill="#cfc5b6"/>
+      <circle cx="312" cy="40" r="8" fill="#ece6dc" stroke="#b5aa9a" stroke-width="1.5"/><circle cx="312" cy="40" r="3" fill="#cfc5b6"/>`;
     if (M.noeuds) s += M.noeuds.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="url(#tissu)" stroke="${trait}"/><path d="M${x - 8} ${y + 8}l-8 12M${x + 8} ${y + 8}l8 12" stroke="${trait}" stroke-width="5" stroke-linecap="round"/>`).join("");
     if (M.tete) s += `<g><path d="M150 64Q150 40 166 34L172 50Q200 42 228 50L234 34Q250 40 250 64Q254 112 200 114Q146 112 150 64Z" fill="#fbf8f3" stroke="#d8cfc2" stroke-width="1.5"/>
       <path d="M176 66q10-10 20 0M204 66q10-10 20 0" stroke="#9aa7c4" stroke-width="2" fill="none"/><path d="M196 78l4 6 4-6z" fill="#e2b6a6"/></g>`;
