@@ -15,7 +15,9 @@
   ],
   "simulation": {
     "modele": "bandana",
-    "tissu": "#F7F4EE",
-    "motif": "eponge"
+    "tissu": "#FFFFFF",
+    "motif": "eponge",
+    "revers": "raye",
+    "revers_couleur": "#CDB9A0"
   }
 }

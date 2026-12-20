@@ -41,9 +41,10 @@ const SIM = (() => {
     },
     "bandana": {
       nom: "Bavoir bandana",
-      // triangle à pointe arrondie, encolure ronde en haut, deux attaches avec pression
-      corps: "M62 54Q56 28 82 24H108Q114 24 116 30A86 80 0 0 0 284 30Q286 24 292 24H318Q344 28 338 54Q322 150 224 258Q200 282 176 258Q78 150 62 54Z",
-      zone: { x: 200, y: 168, w: 150, h: 58 }
+      // d'après les photos : bandana fermé vu de face, revers visible en haut (col), pointe large en bas
+      corps: "M50 90Q200 160 350 90Q356 130 338 156Q300 198 226 252Q200 270 174 252Q100 198 62 156Q44 130 50 90Z",
+      col: "M50 90Q58 66 92 60Q200 46 308 60Q342 66 350 90Q200 160 50 90Z", cou: "M116 74Q200 62 284 74Q250 98 200 100Q150 98 116 74Z",
+      zone: { x: 206, y: 178, w: 150, h: 56 }
     },
     "bavoir-nuage": {
       nom: "Bavoir col",
@@ -80,12 +81,12 @@ const SIM = (() => {
   };
   const reglage = p => {
     const s = p.sim || {};
-    return { m: MODELES[s.m] ? s.m : devine(p), t: s.t || "#F4EFE6", mo: s.mo || "uni", mc: s.mc || "#C9B9A6" };
+    return { m: MODELES[s.m] ? s.m : devine(p), t: s.t || "#F4EFE6", mo: s.mo || "uni", mc: s.mc || "#C9B9A6", rv: s.rv || "eponge", rc: s.rc || "#FFFFFF" };
   };
 
   /* Motifs de tissu */
-  const motif = (mo, t, mc) => {
-    const P = (w, h, inner, extra = "") => `<pattern id="tissu" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${extra}><rect width="${w}" height="${h}" fill="${t}"/>${inner}</pattern>`;
+  const motif = (mo, t, mc, id = "tissu") => {
+    const P = (w, h, inner, extra = "") => `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${extra}><rect width="${w}" height="${h}" fill="${t}"/>${inner}</pattern>`;
     switch (mo) {
       case "vichy": return P(16, 16, `<rect width="8" height="16" fill="${mc}" opacity=".45"/><rect width="16" height="8" fill="${mc}" opacity=".45"/>`);
       case "fleuri": {
@@ -98,6 +99,7 @@ const SIM = (() => {
         <path d="M70 52q4-4 9-2q-3 2-3 6q-4-1-6-4z"/></g>
         <g fill="${mc}" opacity=".5"><ellipse cx="36" cy="44" rx="4" ry="2" transform="rotate(-30 36 44)"/><ellipse cx="52" cy="26" rx="4" ry="2" transform="rotate(20 52 26)"/><ellipse cx="20" cy="60" rx="3.5" ry="1.8"/></g>`);
       case "coeurs": return P(34, 34, `<path d="M0 17L17 0L34 17L17 34Z" fill="none" stroke="#000" stroke-opacity=".06"/><path id="c1" d="M17 21c-4-3-6-5-6-7.5a3 3 0 0 1 6-1a3 3 0 0 1 6 1c0 2.5-2 4.5-6 7.5z" fill="${mc}"/><path d="M0 4c-4-3-6-5-6-7.5" fill="none"/>`);
+      case "raye": return P(12, 12, `<rect width="5" height="12" fill="${mc}"/>`);
       case "eponge": return P(6, 6, `<circle cx="1.5" cy="1.5" r="1.1" fill="#000" opacity=".05"/><circle cx="4.5" cy="4.5" r="1.1" fill="#fff" opacity=".35"/>`);
       case "velours": return P(400, 300, `<rect width="400" height="300" fill="url(#lustre)"/>`);
       case "cotele": return P(10, 10, `<rect width="4" height="10" fill="#000" opacity=".05"/><rect x="5" width="3" height="10" fill="#fff" opacity=".35"/>`);
@@ -120,6 +122,7 @@ const SIM = (() => {
     let s = `<defs>
       <linearGradient id="lustre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
       ${motif(r.mo, r.t, r.mc)}
+      ${M.col ? motif(r.rv, r.rv === "vichy" || r.rv === "raye" || r.rv === "fleuri" ? "#FFFFFF" : r.rc, r.rc, "revers") : ""}
       <radialGradient id="volume" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>
       <filter id="ombre" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a4630" flood-opacity=".22"/></filter>
       <filter id="brode" x="-5%" y="-20%" width="110%" height="140%">
@@ -135,6 +138,7 @@ const SIM = (() => {
     if (M.dessus) s += `<path d="${M.dessus}" fill="url(#tissu)"/><path d="${M.dessus}" fill="#fff" opacity=".18"/><path d="${M.cote}" fill="url(#tissu)"/><path d="${M.cote}" fill="#000" opacity=".16"/>`;
     if (M.patte) s += `<path d="${M.patte}" fill="url(#tissu)" stroke="${trait}" stroke-width="1.5"/>`;
     if (M.bord === "volant") s += `<path d="${M.corps}" fill="none" stroke="#fbf8f3" stroke-width="26" stroke-linejoin="round"/><path d="${M.corps}" fill="none" stroke="#e6ded2" stroke-width="26" stroke-dasharray="2 5" stroke-linejoin="round"/>`;
+    if (M.col) s += `<path d="${M.col}" fill="url(#revers)"/><path d="${M.col}" fill="#000" opacity=".12"/>`;
     s += `<path d="${M.corps}" fill="url(#tissu)"${fr}/>`;
     s += `</g><path d="${M.corps}" fill="url(#volume)"${fr}/>`;
     if (M.bande) s += `<path d="${M.bande}" fill="${r.mc}"/><path d="${M.bande}" fill="url(#lustre)"/>`;
@@ -143,9 +147,7 @@ const SIM = (() => {
     if (!M.cadre && !M.bande && !M.dessus) s += `<path d="${M.corps}" fill="none" stroke="${trait}" stroke-width="1.2" stroke-dasharray="4 3" transform="translate(200 150) scale(.955) translate(-200 -150)"${fr}/>`;
     if (M.dessus) s += `<path d="M78 98H350" stroke="#8b8b8b" stroke-width="3" stroke-dasharray="2 1.5"/><path d="M332 92l18 6-18 6z" fill="#b9b2a6"/><rect x="316" y="94" width="20" height="9" rx="2" fill="#cfc6b8"/>`;
     if (M.patte) s += `<circle cx="300" cy="148" r="6" fill="#e8e2d8" stroke="#bdb3a4"/>`;
-    if (r.m === "bandana") s += `<path d="${M.corps}" fill="none" stroke="${r.mo === "vichy" || r.mo === "fleuri" ? "#fbf8f3" : r.mc}" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
-      <circle cx="88" cy="40" r="8" fill="#ece6dc" stroke="#b5aa9a" stroke-width="1.5"/><circle cx="88" cy="40" r="3" fill="#cfc5b6"/>
-      <circle cx="312" cy="40" r="8" fill="#ece6dc" stroke="#b5aa9a" stroke-width="1.5"/><circle cx="312" cy="40" r="3" fill="#cfc5b6"/>`;
+    if (r.m === "bandana") s += `<path d="${M.corps}" fill="none" stroke="#fbf8f3" stroke-width="3" stroke-linejoin="round" opacity=".8"/><path d="${M.cou}" fill="#5a4a3a" opacity=".28"/><path d="M56 94Q200 164 344 94" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="3"/><circle cx="292" cy="70" r="5" fill="#ece6dc" stroke="#b5aa9a"/>`;
     if (M.noeuds) s += M.noeuds.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="url(#tissu)" stroke="${trait}"/><path d="M${x - 8} ${y + 8}l-8 12M${x + 8} ${y + 8}l8 12" stroke="${trait}" stroke-width="5" stroke-linecap="round"/>`).join("");
     if (M.tete) s += `<g><path d="M150 64Q150 40 166 34L172 50Q200 42 228 50L234 34Q250 40 250 64Q254 112 200 114Q146 112 150 64Z" fill="#fbf8f3" stroke="#d8cfc2" stroke-width="1.5"/>
       <path d="M176 66q10-10 20 0M204 66q10-10 20 0" stroke="#9aa7c4" stroke-width="2" fill="none"/><path d="M196 78l4 6 4-6z" fill="#e2b6a6"/></g>`;

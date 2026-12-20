@@ -127,10 +127,22 @@ collections:
               - { label: Côtelé, value: cotele }
               - { label: Lin, value: lin }
               - { label: Vichy, value: vichy }
+              - { label: Rayé, value: raye }
               - { label: Fleuri, value: fleuri }
               - { label: Toile de Jouy, value: jouy }
               - { label: Petits cœurs, value: coeurs }
           - { label: "Couleur du motif (ou du revers de la couverture)", name: motif_couleur, widget: color, required: false }
+          - label: "Bavoir bandana : tissu du revers (visible au col)"
+            name: revers
+            widget: select
+            required: false
+            options:
+              - { label: Éponge, value: eponge }
+              - { label: Vichy, value: vichy }
+              - { label: Rayé, value: raye }
+              - { label: Fleuri, value: fleuri }
+              - { label: Uni, value: uni }
+          - { label: "Bavoir bandana : couleur du revers", name: revers_couleur, widget: color, required: false }
       - { label: Ordre d'affichage, name: ordre, widget: number, value_type: int, default: 500, hint: "Plus le nombre est petit, plus le produit apparaît tôt (10, 20, 30…)." }
       - { label: "Lien de paiement (Stripe, SumUp…)", name: lien, widget: string, required: false, hint: "Facultatif. Si rempli, le bouton « Commander » devient « Acheter »." }
 

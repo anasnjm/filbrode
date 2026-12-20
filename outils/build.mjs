@@ -57,7 +57,7 @@ const PRODUITS = fs.readdirSync(dossierProduits).filter(f => f.endsWith(".json")
     if (p.des) o.des = true;
     if (p.perso) o.perso = true;
     const sim = p.simulation || {};
-    if (p.perso && (sim.modele || sim.tissu || sim.motif)) o.sim = Object.fromEntries(Object.entries({ m: sim.modele, t: sim.tissu, mo: sim.motif, mc: sim.motif_couleur }).filter(([, v]) => v));
+    if (p.perso && (sim.modele || sim.tissu || sim.motif)) o.sim = Object.fromEntries(Object.entries({ m: sim.modele, t: sim.tissu, mo: sim.motif, mc: sim.motif_couleur, rv: sim.revers, rc: sim.revers_couleur }).filter(([, v]) => v));
     o.photos = photos; o.lien = p.lien || "";
     return o;
   });

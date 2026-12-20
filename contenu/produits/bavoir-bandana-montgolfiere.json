@@ -19,7 +19,8 @@
   "simulation": {
     "modele": "bandana",
     "tissu": "#FFFFFF",
-    "motif": "vichy",
-    "motif_couleur": "#9DB5D6"
+    "motif": "eponge",
+    "revers": "vichy",
+    "revers_couleur": "#9DB5D6"
   }
 }
