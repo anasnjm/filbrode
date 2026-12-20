@@ -11,5 +11,11 @@
   "prix": 25,
   "photos": [
     "/img/trousse-jouy-rose-zip.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#FBF4F1",
+    "motif": "jouy",
+    "motif_couleur": "#D48896"
+  }
 }

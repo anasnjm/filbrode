@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/coussin-nuage.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "coussin-nuage",
+    "tissu": "#FBFBFA",
+    "motif": "eponge"
+  }
 }

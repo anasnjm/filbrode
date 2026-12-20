@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/coussin-mariage.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "coussin-coeur",
+    "tissu": "#F8EEEB",
+    "motif": "eponge"
+  }
 }

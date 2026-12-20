@@ -9,5 +9,10 @@
   "top": false,
   "photos": [
     "/img/cadre-maitresse.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "cadre",
+    "tissu": "#EDE6D8",
+    "motif": "lin"
+  }
 }

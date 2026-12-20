@@ -56,6 +56,8 @@ const PRODUITS = fs.readdirSync(dossierProduits).filter(f => f.endsWith(".json")
     if (p.avant && Number(p.avant) > o.prix) o.avant = Number(p.avant);
     if (p.des) o.des = true;
     if (p.perso) o.perso = true;
+    const sim = p.simulation || {};
+    if (p.perso && (sim.modele || sim.tissu || sim.motif)) o.sim = Object.fromEntries(Object.entries({ m: sim.modele, t: sim.tissu, mo: sim.motif, mc: sim.motif_couleur, rv: sim.revers, rc: sim.revers_couleur }).filter(([, v]) => v));
     o.photos = photos; o.lien = p.lien || "";
     return o;
   });
@@ -121,7 +123,7 @@ for (const p of pagesListe) {
 const version = Date.now().toString(36);
 for (const f of fs.readdirSync(OUT).filter(f => f.endsWith(".html"))) {
   const p = path.join(OUT, f);
-  fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/(data\.js|site\.js|site\.css)\?v=[\w.-]+/g, `$1?v=${version}`));
+  fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/(data\.js|site\.js|simulateur\.js|site\.css)\?v=[\w.-]+/g, `$1?v=${version}`));
 }
 
 // 7. Pré-rendu (contenu visible par Google sans JavaScript)

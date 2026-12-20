@@ -14,5 +14,10 @@
     "/img/7bba60ce-f767-4d6f-918a-983237dd5e94.webp"
   ],
   "ordre": 70,
-  "lien": ""
+  "lien": "",
+  "simulation": {
+    "modele": "carnet",
+    "tissu": "#FFFFFF",
+    "motif": "eponge"
+  }
 }

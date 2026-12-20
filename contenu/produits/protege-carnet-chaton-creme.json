@@ -12,5 +12,10 @@
   "photos": [
     "/img/carnet-chaton-creme.jpg",
     "/img/carnet-chaton-creme-ouvert.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "carnet",
+    "tissu": "#F5F0E4",
+    "motif": "eponge"
+  }
 }

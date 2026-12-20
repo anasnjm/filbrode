@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/bavoirs-nuage.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "bavoir-nuage",
+    "tissu": "#F3EEDF",
+    "motif": "eponge"
+  }
 }

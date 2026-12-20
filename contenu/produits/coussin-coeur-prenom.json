@@ -10,5 +10,10 @@
   "top": true,
   "photos": [
     "/img/coussin-coeur-mila.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "coussin-coeur",
+    "tissu": "#F6F1EA",
+    "motif": "eponge"
+  }
 }

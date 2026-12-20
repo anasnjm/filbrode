@@ -11,5 +11,11 @@
   "prix": 25,
   "photos": [
     "/img/trousse-fleurs-roses.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#F8E6DD",
+    "motif": "fleuri",
+    "motif_couleur": "#D2475A"
+  }
 }

@@ -10,5 +10,11 @@
   "top": false,
   "photos": [
     "/img/couverture-chat.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "couverture",
+    "tissu": "#F7F4EE",
+    "motif": "lin",
+    "motif_couleur": "#EAC3C8"
+  }
 }

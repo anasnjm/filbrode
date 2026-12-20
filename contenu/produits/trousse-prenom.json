@@ -9,5 +9,10 @@
   "top": false,
   "photos": [
     "/img/trousse-adrian.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "trousse",
+    "tissu": "#1F1F24",
+    "motif": "lin"
+  }
 }

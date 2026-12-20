@@ -10,5 +10,10 @@
   "top": false,
   "photos": [
     "/img/doudou-creme.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "doudou",
+    "tissu": "#F3ECD9",
+    "motif": "eponge"
+  }
 }

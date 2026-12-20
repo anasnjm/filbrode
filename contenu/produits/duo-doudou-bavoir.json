@@ -12,5 +12,10 @@
     "/img/doudou-bandana-blanc.jpg",
     "/img/doudou-bavoir-taupe.jpg",
     "/img/bavoir-taupe-liberty.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "doudou",
+    "tissu": "#FBFBFA",
+    "motif": "eponge"
+  }
 }

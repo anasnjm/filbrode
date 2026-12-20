@@ -13,5 +13,10 @@
     "/img/doudou-coeur-creme.jpg",
     "/img/doudous-trio.jpg",
     "/img/doudous-creme-taupe.jpg"
-  ]
+  ],
+  "simulation": {
+    "modele": "doudou",
+    "tissu": "#F5EFDF",
+    "motif": "eponge"
+  }
 }

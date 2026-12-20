@@ -94,6 +94,55 @@ collections:
         min: 1
         hint: "La première photo est la photo principale. Glisser pour changer l'ordre."
         field: { label: Photo, name: photo, widget: image }
+      - label: Aperçu dans le simulateur
+        name: simulation
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Pour les articles personnalisables : le dessin sur lequel le client voit son prénom brodé (page Personnaliser). Laisser vide = forme devinée d'après le nom."
+        fields:
+          - label: Forme de l'article
+            name: modele
+            widget: select
+            required: false
+            options:
+              - { label: "Coussin cœur", value: coussin-coeur }
+              - { label: "Coussin nuage", value: coussin-nuage }
+              - { label: "Cadre", value: cadre }
+              - { label: "Couverture", value: couverture }
+              - { label: "Protège-carnet", value: carnet }
+              - { label: "Trousse", value: trousse }
+              - { label: "Bavoir bandana", value: bandana }
+              - { label: "Bavoir col (nuage)", value: bavoir-nuage }
+              - { label: "Doudou", value: doudou }
+          - { label: Couleur du tissu, name: tissu, widget: color, required: false }
+          - label: Motif du tissu
+            name: motif
+            widget: select
+            required: false
+            options:
+              - { label: Uni, value: uni }
+              - { label: Éponge, value: eponge }
+              - { label: Velours, value: velours }
+              - { label: Côtelé, value: cotele }
+              - { label: Lin, value: lin }
+              - { label: Vichy, value: vichy }
+              - { label: Rayé, value: raye }
+              - { label: Fleuri, value: fleuri }
+              - { label: Toile de Jouy, value: jouy }
+              - { label: Petits cœurs, value: coeurs }
+          - { label: "Couleur du motif (ou du revers de la couverture)", name: motif_couleur, widget: color, required: false }
+          - label: "Bavoir bandana : tissu du revers (visible au col)"
+            name: revers
+            widget: select
+            required: false
+            options:
+              - { label: Éponge, value: eponge }
+              - { label: Vichy, value: vichy }
+              - { label: Rayé, value: raye }
+              - { label: Fleuri, value: fleuri }
+              - { label: Uni, value: uni }
+          - { label: "Bavoir bandana : couleur du revers", name: revers_couleur, widget: color, required: false }
       - { label: Ordre d'affichage, name: ordre, widget: number, value_type: int, default: 500, hint: "Plus le nombre est petit, plus le produit apparaît tôt (10, 20, 30…)." }
       - { label: "Lien de paiement (Stripe, SumUp…)", name: lien, widget: string, required: false, hint: "Facultatif. Si rempli, le bouton « Commander » devient « Acheter »." }
 
