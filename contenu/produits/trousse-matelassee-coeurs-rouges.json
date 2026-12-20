@@ -1,0 +1,14 @@
+{
+  "visible": true,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "nom": "Trousse matelassée cœurs rouges",
+  "categorie": "trousses",
+  "ordre": 285,
+  "detail": "Blanche à petits cœurs, volant",
+  "prix": 25,
+  "photos": [
+    "/img/trousse-coeurs-rouges.jpg"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "visible": true,
+  "des": false,
+  "perso": true,
+  "top": false,
+  "nom": "Trousse toile de Jouy rose",
+  "categorie": "trousses",
+  "univers": "rose",
+  "ordre": 275,
+  "detail": "Matelassée, toile de Jouy rose",
+  "prix": 25,
+  "photos": [
+    "/img/trousse-jouy-rose-zip.jpg"
+  ]
+}
